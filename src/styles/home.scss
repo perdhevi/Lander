@@ -107,7 +107,7 @@ a:hover { color: var(--color-accent-800); }
   .shelf-head { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; justify-content: space-between; margin-bottom: 28px; }
   .shelf-head .section-title { margin: 0; }
   .shelf-head p { margin: 0; font-size: 14px; color: var(--color-neutral-700); max-width: 40em; }
-  // 5 cards: 3 + 2 on desktop, 2 + 2 + 1 on tablet; the highlight card spans the leftover space.
+  // 6 cards + highlight: 3 + 3 on desktop, 2 + 2 + 2 on tablet; the highlight card takes a full row.
   .grid { display: grid; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 560px) {
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -115,6 +115,7 @@ a:hover { color: var(--color-accent-800); }
   }
   @media (min-width: 900px) {
     .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    article.highlight { grid-column: span 3; }
   }
   article {
     background: var(--color-bg); box-shadow: 0 0 0 1px var(--color-divider);

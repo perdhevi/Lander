@@ -40,6 +40,22 @@ npm run build    # type-check + production build into dist/
 npm run preview  # serve the production build locally
 ```
 
+## FAQ bot
+
+The home page loads a local copy of the FAQ bot widget from `public/js/faq-widget.js`.
+Its animated avatar opens chat in the bottom-right corner. The API address is set by
+`data-api` in `index.html`, currently `https://jack.perdhevi.com`.
+
+Deploy the bot API separately and allow `https://perdhevi.com` in its `CORS_ORIGINS`
+(add `https://www.perdhevi.com` if that origin is also served). For local testing,
+allow the exact dev-server origin too, such as `http://localhost:3000`.
+For a local API, temporarily set `data-api` to `http://localhost:8000`.
+Never put the bot's admin token in the landing page.
+
+When the bot widget changes, copy `C:\temp\faq-bot\static\widget.js` over
+`public/js/faq-widget.js`, update the script's version query in `index.html`, and
+rebuild/redeploy this site. The production build copies the widget into `dist/js/`.
+
 ## License
 
 [LGPL-2.1](LICENSE)

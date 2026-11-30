@@ -26,11 +26,11 @@ export const hero = {
   location: 'Surabaya · Sidoarjo, East Java',
   headline: ['Full-time problem‑solver.', 'Part-time human.'],
   lead: 'Support architect, application developer and database troubleshooter — the person you call when the system is already on fire. JavaScript, C#, Swift and Delphi, learned one production problem at a time.',
-  sub: "Now I'm pointing that same habit at AI: writing agents, wiring models into real tools, and shipping the results rather than talking about them. Two Google Professional Certificates in seven months, AWS machine learning foundations alongside, and no plans to stop.",
+  sub: "Now I'm pointing that same habit at AI: writing agents, wiring models into real tools, and shipping the results rather than talking about them. AWS Certified Solutions Architect – Associate, two Google Professional Certificates, and no plans to stop.",
 };
 
 export const stats = [
-  { value: '24', label: 'Public repositories' },
+  { value: '34', label: 'Public repositories' },
   { value: '4', label: 'Languages in production — JavaScript, C#, Swift, Delphi' },
   { value: 'AI‑first', label: 'How I work now', accent: true },
 ];
@@ -45,6 +45,14 @@ export interface ShelfLink { href: string; label: string; external?: boolean }
 export interface ShelfItem { kicker: string; title: string; body: string; links: ShelfLink[]; highlight?: boolean; badge?: string }
 
 export const shelf: ShelfItem[] = [
+  {
+    kicker: 'Shipped · itch.io',
+    title: 'Landed',
+    body: 'A short, small game published on itch.io — playable in a few minutes, built and released start to finish.',
+    links: [
+      { href: 'https://perdhevi1.itch.io/landed', label: 'Play on itch.io →', external: true },
+    ],
+  },
   {
     kicker: 'Shipped · iOS & Android',
     title: 'Strike Shooter',
@@ -69,8 +77,16 @@ export const shelf: ShelfItem[] = [
     links: [{ href: '#credentials', label: 'See credentials ↓' }],
   },
   {
+    kicker: 'Certified · Cloud',
+    title: 'AWS Solutions Architect',
+    body: 'AWS Certified Solutions Architect – Associate (SAA-C03): designing, securing and running cloud infrastructure — VPC networking, load balancers, EC2, DNS and TLS, built as code with Terraform and CloudFormation.',
+    links: [
+      { href: 'https://www.credly.com/badges/c7df2fdb-8d35-46cf-8aed-7b2581ac08cf', label: 'Verify on Credly →', external: true },
+    ],
+  },
+  {
     kicker: 'Open source',
-    title: '24 repositories',
+    title: '34 repositories',
     body: 'Experiments, utilities and half-finished ideas, kept in the open. The commit history is the honest version of my CV.',
     links: [{ href: GITHUB, label: 'github.com/perdhevi →', external: true }],
   },
@@ -88,11 +104,12 @@ export const record = [
   { when: 'Next', title: 'Choosing the next team', text: 'Open to a full-time or contract role where AI gets put to work on real systems. Picking for fit, not speed.' },
   { when: 'Recent', title: 'Level 2 Support Architect — Versata', text: 'Diagnosed and fixed enterprise applications in production, where the answer was never in the documentation.' },
   { when: 'Craft', title: 'Application developer & database administrator', text: 'JavaScript, C#, Swift and Object Pascal (Delphi) — helping teams get more out of the software they already run.' },
-  { when: 'Own time', title: 'Games, tools and open source', text: 'Two solo-published mobile games and twenty-four public repositories — my standing apprenticeship.' },
+  { when: 'Own time', title: 'Games, tools and open source', text: 'Two solo-published mobile games, Landed on itch.io, and thirty-four public repositories — my standing apprenticeship.' },
   { when: 'Education', title: 'Sekolah Tinggi Teknik Surabaya', text: 'Where the formal part ended and the self-taught part took over.' },
 ];
 
 export const credentials = [
+  { when: 'Nov 2026', title: 'AWS Certified Solutions Architect – Associate', text: 'SAA-C03 — designing resilient, secure and cost-aware architectures on AWS: VPC networking, load balancing, compute, storage and DNS.', href: 'https://www.credly.com/badges/c7df2fdb-8d35-46cf-8aed-7b2581ac08cf', cta: 'Verify →' },
   { when: 'Feb 2025', title: 'Google Advanced Data Analytics', text: 'Professional Certificate, seven courses — machine learning, predictive modeling and statistics on large datasets.', href: 'https://coursera.org/verify/professional-cert/BEEU40271UAF', cta: 'Verify →' },
   { when: 'Jul 2024', title: 'Google Data Analytics', text: 'Professional Certificate, eight courses — SQL, R, Tableau and spreadsheets, end to end from dirty data to decision.', href: 'https://coursera.org/verify/professional-cert/A6JLAUKC8VTC', cta: 'Verify →' },
   { when: 'Udacity', title: 'AWS Machine Learning Foundations', text: "The groundwork under everything I'm building with AI now.", href: 'https://www.udacity.com/certificate/GE6S5FDJ', cta: 'Verify →' },
