@@ -4,6 +4,8 @@
 export const UPWORK = 'https://www.upwork.com/freelancers/~017c61ba92b2c4bb37';
 export const GITHUB = 'https://github.com/perdhevi';
 export const BLOG = 'https://blog.perdhevi.com';
+export const SHELF = 'https://shelf.perdhevi.com/'; // hosted web apps and games (separate shelf-web repo)
+export const LANDER_STANDALONE = 'https://shelf.perdhevi.com/lander/';
 export const EMAIL = 'raditya.perdhevi@gmail.com';
 
 export const settings = {
@@ -51,6 +53,7 @@ export const shelf: ShelfItem[] = [
     body: 'A short, small game published on itch.io — playable in a few minutes, built and released start to finish.',
     links: [
       { href: 'https://perdhevi1.itch.io/landed', label: 'Play on itch.io →', external: true },
+      { href: LANDER_STANDALONE, label: '2022 web original →', external: true },
     ],
   },
   {

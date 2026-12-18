@@ -1,4 +1,4 @@
-import { hero, now, settings, shelf, stats, GITHUB, UPWORK } from '../data/content';
+import { hero, now, settings, shelf, stats, GITHUB, LANDER_STANDALONE, SHELF, UPWORK } from '../data/content';
 import { Arrow, ExtLink, SiteHeader } from './bits';
 
 // Everything above the interactive lander scene.
@@ -50,6 +50,7 @@ export default function Top() {
             <h2 className="section-title">The shelf</h2>
             <p>Things I built to understand something. Some shipped, some are still wet paint.</p>
             <a className="label-strong" href="/collection/">Browse the collection →</a>
+            <ExtLink className="label-strong" href={SHELF}>Apps you can try on shelf.perdhevi.com →</ExtLink>
           </div>
           <div className="grid">
             {shelf.map((item) => (
@@ -76,6 +77,7 @@ export default function Top() {
             A small interactive piece I built with Three.js: a stranded astronaut and a planet to explore.
             Click the keyboard to start, then follow the prompts on screen.
           </p>
+          <ExtLink className="label-strong" href={LANDER_STANDALONE}>Play it full screen on shelf.perdhevi.com →</ExtLink>
         </section>
       </div>
     </div>
