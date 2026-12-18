@@ -23,7 +23,7 @@ npm run todos
 
 ### The game
 
-The 2022 Three.js lander game that used to sit in the middle of this page now lives in its own repo, **lander-web**, and is hosted at [shelf.perdhevi.com/lander/](https://shelf.perdhevi.com/lander/). Its Unreal Engine remake, *Landed*, is on [itch.io](https://perdhevi1.itch.io/landed).
+The 2022 Three.js lander game that used to sit in the middle of this page now lives in the [shelf-web](https://github.com/perdhevi/shelf-web) repo under `apps/lander/`, and is hosted at [shelf.perdhevi.com/lander/](https://shelf.perdhevi.com/lander/). Its Unreal Engine remake, *Landed*, is on [itch.io](https://perdhevi1.itch.io/landed).
 
 ## Run it locally
 
@@ -63,7 +63,7 @@ rebuild/redeploy this site. The production build copies the widget into `dist/js
 ## How it was built
 
 - **2022:** the original React page and the Three.js game, written by hand while learning Three.js.
-- **2026:** redesigned with Claude Code, first into a modernist layout, then into this text-first portfolio; the game moved out to lander-web.
+- **2026:** redesigned with Claude Code, first into a modernist layout, then into this text-first portfolio; the game moved out to shelf-web (`apps/lander/`).
 
 ## License
 
