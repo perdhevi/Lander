@@ -23,7 +23,7 @@ npm run todos
 
 ### The game
 
-The 2022 Three.js lander game that used to sit in the middle of this page now lives in the [shelf-web](https://github.com/perdhevi/shelf-web) repo under `apps/lander/`, and is hosted at [shelf.perdhevi.com/lander/](https://shelf.perdhevi.com/lander/). Its Unreal Engine remake, *Landed*, is on [itch.io](https://perdhevi1.itch.io/landed).
+The 2022 Three.js lander game that used to sit in the middle of this page now lives in the [shelf-web](https://github.com/perdhevi/shelf-web) repo under `apps/lander/`, and is hosted at [shelf.perdhevi.com/lander/](https://shelf.perdhevi.com/lander/). Its Unreal Engine remake, *Landed*, is on [itch.io](https://perdhevi1.itch.io/landed). This page shows it as a card under "Published apps and experiments".
 
 ## Run it locally
 
