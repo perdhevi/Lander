@@ -150,7 +150,7 @@ function Projects() {
       </section>
       <section className="section" aria-labelledby="apps">
         <SectionHead id="apps" title="Published apps and experiments" lead={sections.projectsLead} />
-        <div className="cards">
+        <div className="cards cards-2">
           {projects.map((p) => <ProjectCard key={p.title} p={p} />)}
         </div>
         <div className="shelf-link">

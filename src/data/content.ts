@@ -275,6 +275,19 @@ export const projects: Project[] = [
     media: { src: '/media/quickcalc.webp', alt: 'QuickCalc on iPhone: the start screen and a "3 × 2 =" question with a number pad', width: 600, height: 533, fit: 'contain' },
   },
   {
+    title: 'Landed',
+    kicker: 'Web game · 2022',
+    outcome: 'A browser game about a stranded astronaut, built by hand in Three.js while learning it, then remade in Unreal Engine.',
+    stack: ['Three.js', 'TypeScript', 'WebGL'],
+    links: [
+      { kind: 'Demo', href: LANDER_STANDALONE, label: 'Play on the shelf' },
+      { kind: 'Demo', href: LANDED_ITCH, label: 'Unreal remake' },
+      { kind: 'Repo', href: 'https://github.com/perdhevi/shelf-web/tree/main/apps/lander', label: 'Source' },
+    ],
+    // Landing scene from the shelf thumbnail (shelf-web public/thumbs/lander.jpg), cropped to 16:10.
+    media: { src: '/media/landed.webp', alt: 'Landed: a low-poly astronaut lander on an orange alien plain between tall rocks, under the title "Landed by Raditya Perdhevi"', width: 1024, height: 640 },
+  },
+  {
     title: 'From one neuron to attention',
     kicker: 'Interactive · AI explainer',
     outcome: 'Six stages from a single neuron to next-token sampling, with live sliders and real arithmetic.',
@@ -285,12 +298,12 @@ export const projects: Project[] = [
   },
 ];
 
-// The shelf: web apps and games hosted separately (shelf-web repo), including the
-// 2022 Lander game and the neuron explainer.
+// The shelf: web apps and games hosted separately (shelf-web repo), including Landed and
+// the neuron explainer above.
 export const shelfLink = {
   href: SHELF,
   label: 'More on shelf.perdhevi.com',
-  text: 'Web apps and games that run in the browser, including Landed, my 2022 Three.js game.',
+  text: 'Landed, the neuron explainer and other small apps all run in the browser on the shelf.',
 };
 
 export interface ExperienceItem { when: string; title: string; org?: string; text?: string; points?: string[] }
