@@ -108,22 +108,35 @@ export const record = [
 ];
 
 export interface Credential {
-  when: string; title: string; text?: string; href: string; cta: string;
-  expired?: string;   // e.g. 'May 2026'; expired credentials don't count in the proof strip
-  aws?: boolean;      // an AWS Certification (counted in the proof strip while active)
+  when: string; title: string; text?: string;
+  href?: string; cta?: string;                // one verification link, at the end of the row
+  links?: { href: string; label: string }[];  // or several credentials sharing a row, each with its own link
+  expired?: string;   // e.g. 'May 2026'; shown as expired and left out of the SEO description
+  aws?: boolean;      // an AWS Certification (named in the SEO description while active)
 }
 
-// From the résumé (Dec 2026), with the verification links embedded in that PDF.
+// From the résumé (Dec 2026), with the verification links embedded in that PDF, plus the
+// Credly and DeepLearning.AI profiles below. Strongest first, not strictly by date.
 export const credentials: Credential[] = [
   { when: 'Nov 2026', title: 'AWS Certified Solutions Architect – Associate', aws: true, text: 'SAA-C03 — designing resilient, secure and cost-aware architectures on AWS: VPC networking, load balancing, compute, storage and DNS.', href: AWS_SAA_CREDLY, cta: 'Verify →' },
+  { when: 'Nov 2026', title: 'Generative AI for Software Development', text: 'DeepLearning.AI Professional Certificate, three courses — introduction to generative AI for software development, team software engineering with AI, and AI-powered software and system design.', href: 'https://www.deeplearning.ai/certificates/9c7c3853-6703-4a74-9fa5-0449e0a31ff9', cta: 'Verify →' },
+  { when: 'Dec 2026', title: 'Evaluating and Improving Agentic Applications', text: 'DeepLearning.AI.', href: 'https://www.deeplearning.ai/certificates/a93cd180-6dcd-48ae-b2fd-7658c4b1021c', cta: 'Verify →' },
   { when: 'Nov 2026', title: 'Agentic AI', text: 'DeepLearning.AI.', href: 'https://www.deeplearning.ai/certificates/ac03c4c8-a89b-4678-a950-59fdd457fe57', cta: 'Verify →' },
-  { when: 'Nov 2026', title: 'Generative AI for Software Development', text: 'DeepLearning.AI.', href: 'https://www.deeplearning.ai/certificates/9c7c3853-6703-4a74-9fa5-0449e0a31ff9', cta: 'Verify →' },
   { when: 'Aug 2025', title: 'Retrieval Augmented Generation (RAG)', text: 'DeepLearning.AI, on Coursera.', href: 'https://www.coursera.org/account/accomplishments/verify/9PMNHOY8FN0I', cta: 'Verify →' },
+  {
+    when: '2025–2026', title: 'Google Cloud AI badges', text: 'Hands-on labs, each verifiable on Credly.',
+    links: [
+      { href: 'https://www.credly.com/badges/1f05c935-7e5a-4a28-affb-97e6dbe53690', label: 'Use Machine Learning APIs on Google Cloud' },
+      { href: 'https://www.credly.com/badges/295f65bc-20d2-4da2-8184-ea15f162ebd9', label: 'Build Real World AI Applications with Gemini and Imagen' },
+      // Credly calls this one "CTS Jan 26 Badge".
+      { href: 'https://www.credly.com/badges/44989a47-4ba5-493e-ab44-14d6cf11a01d', label: 'Cloud Technical Series: Gemini AI Labs' },
+    ],
+  },
   { when: 'Feb 2025', title: 'Google Advanced Data Analytics', text: 'Professional Certificate, seven courses — machine learning, predictive modeling and statistics on large datasets.', href: 'https://coursera.org/verify/professional-cert/BEEU40271UAF', cta: 'Verify →' },
   { when: 'Jul 2024', title: 'Google Data Analytics', text: 'Professional Certificate, eight courses — SQL, R, Tableau and spreadsheets, end to end from dirty data to decision.', href: 'https://coursera.org/verify/professional-cert/A6JLAUKC8VTC', cta: 'Verify →' },
   { when: 'May 2023', title: 'AWS Certified Developer – Associate', aws: true, expired: 'May 2026', href: 'https://www.credly.com/badges/ce051d57-f961-4660-b927-46df88366d41', cta: 'Verify →' },
-  { when: '2021', title: 'LFS201', text: 'Linux Foundation.', href: 'https://www.credly.com/badges/fc2d8725-4e7f-43d3-8016-070045faaf7c', cta: 'Verify →' },
-  { when: '2021', title: 'LFS211', text: 'Linux Foundation.', href: 'https://www.credly.com/badges/7970492b-c8f0-4458-9080-1f3f9ca04dd6', cta: 'Verify →' },
+  { when: '2021', title: 'Essentials of Linux System Administration', text: 'Linux Foundation, LFS201.', href: 'https://www.credly.com/badges/fc2d8725-4e7f-43d3-8016-070045faaf7c', cta: 'Verify →' },
+  { when: '2021', title: 'Linux Networking and Administration', text: 'Linux Foundation, LFS211.', href: 'https://www.credly.com/badges/7970492b-c8f0-4458-9080-1f3f9ca04dd6', cta: 'Verify →' },
   { when: '2020', title: 'Cloud Developer', text: 'Udacity.', href: 'https://www.udacity.com/certificate/e/3d1a3ce2-1c45-11ea-9e4f-4f44883ac4e1', cta: 'Verify →' },
   { when: 'Udacity', title: 'AWS Machine Learning Foundations', text: "The groundwork under everything I'm building with AI now.", href: 'https://www.udacity.com/certificate/GE6S5FDJ', cta: 'Verify →' },
 ];
@@ -187,11 +200,11 @@ export interface ProofItem { value: string; label: string; href?: string }
 const awsCerts = credentials.filter((c) => c.aws && !c.expired);
 
 export const proof: ProofItem[] = [
-  { value: '15+', label: 'Years of production root-cause work' },
+  { value: '15+', label: 'Years of experience in production support and software' },
   {
-    value: String(awsCerts.length),
-    label: awsCerts.length === 1 ? `AWS certification — ${awsCerts[0].title.replace('AWS Certified ', '')}` : 'Active AWS certifications',
-    href: awsCerts.length === 1 ? awsCerts[0].href : undefined,
+    value: '5+',
+    label: 'Cloud, AI and data certifications · AWS Solutions Architect, DeepLearning.AI, Google',
+    href: '#certifications',
   },
   { value: '$100K+', label: 'Earned on Upwork · 16 contracts · 9,100+ billed hours', href: UPWORK },
 ];

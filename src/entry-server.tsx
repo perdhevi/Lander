@@ -55,8 +55,9 @@ function personJsonLd() {
     address: { '@type': 'PostalAddress', addressLocality: 'Surabaya', addressRegion: 'East Java', addressCountry: 'ID' },
     sameAs: socials.filter((s) => /^https?:/.test(s.href)).map((s) => s.href),
     hasCredential: credentials
+      .flatMap((c) => c.links ?? (c.href ? [{ href: c.href, label: c.title }] : []))
       .filter((c) => !c.href.includes('/users/'))
-      .map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.title, url: c.href })),
+      .map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.label, url: c.href })),
   };
   if (!isTodo(profile.headline)) person.jobTitle = profile.headline;
   return `<script type="application/ld+json">${escapeJson(person)}</script>`;

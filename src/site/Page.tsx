@@ -224,8 +224,13 @@ function Certifications() {
             <div>
               <h3>{c.title}</h3>
               {(c.text || c.expired) && <p>{[c.text, c.expired && `Expired ${c.expired}.`].filter(Boolean).join(' ')}</p>}
+              {c.links && (
+                <ul className="row-links">
+                  {c.links.map((l) => <li key={l.href}><A href={l.href} label={`Verify: ${l.label}`}>{l.label}<Arrow /></A></li>)}
+                </ul>
+              )}
             </div>
-            <A href={c.href} className="row-link" label={`${c.cta.replace(' →', '')}: ${c.title}`}>{c.cta.replace(' →', '')}<Arrow /></A>
+            {c.href && <A href={c.href} className="row-link" label={`Verify: ${c.title}`}>{(c.cta ?? 'Verify').replace(' →', '')}<Arrow /></A>}
           </li>
         ))}
       </ul>

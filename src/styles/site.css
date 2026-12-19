@@ -137,7 +137,7 @@ a:hover { text-decoration-thickness: 2px; }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   border-block: 1px solid var(--line);
 }
-.proof-item { padding: 1.5rem 1.5rem 1.5rem 0; display: flex; flex-direction: column-reverse; gap: 0.35rem; }
+.proof-item { padding: 1.5rem 1.5rem 1.5rem 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.35rem; }
 .proof-item + .proof-item { border-left: 1px solid var(--line); padding-left: 1.5rem; }
 .proof dd { font-size: var(--step-2); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
 .proof dd .todo { font-size: 0.875rem; }
@@ -219,6 +219,8 @@ a:hover { text-decoration-thickness: 2px; }
 .row h3 a:hover { color: var(--accent); text-decoration: underline; }
 .row div > p { color: var(--muted); margin-top: 0.25rem; }
 .row-link { font-weight: 600; display: inline-flex; align-items: center; white-space: nowrap; min-height: 2rem; }
+.row-links { display: grid; gap: 0.35rem; margin-top: 0.5rem; }
+.row-links a { font-weight: 600; }
 @media (max-width: 40rem) {
   .row, .row-2 { grid-template-columns: minmax(0, 1fr); }
 }
