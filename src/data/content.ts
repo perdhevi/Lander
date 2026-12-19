@@ -134,7 +134,7 @@ export const credentialProfiles = [
   { href: 'https://www.deeplearning.ai/u/01JFSCYNHGPA2W5R1JHRZ35CJV', label: 'DeepLearning.AI profile' },
 ];
 
-// Top menu: jumps to the sections of the home page.
+// Top menu: jumps to the sections of the home page, then the external Shelf site.
 export const nav = [
   { href: '#projects', label: 'AI projects' },
   { href: '#apps', label: 'Apps' },
@@ -143,6 +143,7 @@ export const nav = [
   { href: '#certifications', label: 'Certifications' },
   { href: '#writing', label: 'Writing' },
   { href: '#contact', label: 'Contact' },
+  { href: SHELF, label: 'Shelf' },
 ];
 
 export const socials = [

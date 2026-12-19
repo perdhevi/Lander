@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import {
   aiProjects, credentialProfiles, credentials, experience, isTodo, nav, profile, projects, proof, shelfLink,
-  sections, skills, socials, BLOG, Project, ProjectMedia,
+  sections, skills, socials, BLOG, SHELF, Project, ProjectMedia,
 } from '../data/content';
 import type { Post } from './blog';
 
@@ -30,14 +30,46 @@ function Arrow() {
   );
 }
 
+// Bookcase beside the Shelf link in the top menu, drawn in the style of the FAQ widget's
+// avatar (public/js/faq-widget.js). Its doors swing open; see .shelf-icon in site.css.
+function ShelfIcon() {
+  return (
+    <svg className="shelf-icon" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+      <path d="M21 70v6m38-6v6" stroke="#664b3d" strokeWidth="5" strokeLinecap="round" />
+      <rect x="14" y="7" width="52" height="65" rx="6" fill="#dba47c" stroke="#664b3d" strokeWidth="2" />
+      <rect x="18" y="12" width="44" height="55" rx="2" fill="#49332a" />
+      <g stroke="#2c2522" strokeWidth="1">
+        <rect x="21" y="19" width="7" height="19" rx="1.5" fill="#0f766e" />
+        <rect x="28" y="22" width="6" height="16" rx="1.5" fill="#edbd94" />
+        <rect x="34" y="17" width="7" height="21" rx="1.5" fill="#d98d7c" />
+        <rect x="45" y="20" width="7" height="19" rx="1.5" fill="#2dd4bf" transform="rotate(14 48 38)" />
+      </g>
+      <path d="M18 40h44" stroke="#dba47c" strokeWidth="4" />
+      <path d="M30 48h20c6 0 9 15 5 16-4 1-5-5-8-5H33c-3 0-4 6-8 5-4-1-1-16 5-16Z" fill="#e8ecf0" stroke="#2c2522" strokeWidth="1.5" />
+      <path d="M32 51v6m-3-3h6" stroke="#2c2522" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="46" cy="55.5" r="1.7" fill="#d98d7c" /><circle cx="49.5" cy="52" r="1.7" fill="#0f766e" />
+      <g className="shelf-door shelf-door-left">
+        <rect x="17" y="11" width="23" height="57" rx="2" fill="#edbd94" stroke="#664b3d" strokeWidth="1.5" />
+        <rect x="21" y="16" width="15" height="47" rx="2" fill="none" stroke="#c28e68" strokeWidth="1.5" />
+        <circle cx="36" cy="40" r="2" fill="#664b3d" />
+      </g>
+      <g className="shelf-door shelf-door-right">
+        <rect x="40" y="11" width="23" height="57" rx="2" fill="#edbd94" stroke="#664b3d" strokeWidth="1.5" />
+        <rect x="44" y="16" width="15" height="47" rx="2" fill="none" stroke="#c28e68" strokeWidth="1.5" />
+        <circle cx="44" cy="40" r="2" fill="#664b3d" />
+      </g>
+    </svg>
+  );
+}
+
 function Header() {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
         <a className="brand" href="#top">{profile.name}</a>
-        <nav aria-label="Sections">
+        <nav aria-label="Main">
           <ul>
-            {nav.map((n) => <li key={n.href}><a href={n.href}>{n.label}</a></li>)}
+            {nav.map((n) => <li key={n.href}><A href={n.href}>{n.href === SHELF && <ShelfIcon />}{n.label}{isExternal(n.href) && <Arrow />}</A></li>)}
           </ul>
         </nav>
       </div>
