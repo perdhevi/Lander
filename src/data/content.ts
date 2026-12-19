@@ -132,7 +132,7 @@ export const credentials: Credential[] = [
       { href: 'https://www.credly.com/badges/44989a47-4ba5-493e-ab44-14d6cf11a01d', label: 'Cloud Technical Series: Gemini AI Labs' },
     ],
   },
-  { when: 'Feb 2025', title: 'Google Advanced Data Analytics', text: 'Professional Certificate, seven courses — machine learning, predictive modeling and statistics on large datasets.', href: 'https://coursera.org/verify/professional-cert/BEEU40271UAF', cta: 'Verify →' },
+  { when: 'Feb 2025', title: 'Google Advanced Data Analytics', text: 'Professional Certificate, seven courses — statistics, regression and classical machine learning: the foundations under applied AI.', href: 'https://coursera.org/verify/professional-cert/BEEU40271UAF', cta: 'Verify →' },
   { when: 'Jul 2024', title: 'Google Data Analytics', text: 'Professional Certificate, eight courses — SQL, R, Tableau and spreadsheets, end to end from dirty data to decision.', href: 'https://coursera.org/verify/professional-cert/A6JLAUKC8VTC', cta: 'Verify →' },
   { when: 'May 2023', title: 'AWS Certified Developer – Associate', aws: true, expired: 'May 2026', href: 'https://www.credly.com/badges/ce051d57-f961-4660-b927-46df88366d41', cta: 'Verify →' },
   { when: '2021', title: 'Essentials of Linux System Administration', text: 'Linux Foundation, LFS201.', href: 'https://www.credly.com/badges/fc2d8725-4e7f-43d3-8016-070045faaf7c', cta: 'Verify →' },
@@ -184,7 +184,7 @@ export const isTodo = (value: string | undefined): boolean => !value || value.st
 export const profile = {
   name: 'Raditya Perdhevi',
   headline: 'Software engineer · Applied AI — agents, RAG, MCP, AWS',
-  summary: 'Software engineer working in applied AI: I build open-source LLM agents and MCP servers, backed by 15+ years of production root-cause work.',
+  summary: 'Software engineer working in applied AI: I build open-source LLM agents and MCP servers, backed by production root-cause work since 2010.',
   location: 'Surabaya, Indonesia',
   remote: 'Remote (UTC+7) · English, Indonesian',
   // public/resume.pdf: Raditya_Perdhevi_Resume-20261203.pdf with the phone number removed.
